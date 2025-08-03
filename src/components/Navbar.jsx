@@ -1,0 +1,63 @@
+  "use client";
+  import Image from 'next/image'
+  import React, { useEffect, useRef, useState } from 'react'
+  import logo from '../assets/logo_tour.jpg'
+
+  const Navbar = () => {
+    const [menuOpen, setMenuOpen] = useState(false);
+    const dropdownRef = useRef(null);
+
+  // Handle klik luar dropdown
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target) &&
+        !event.target.closest("#menu-button")
+      ) {
+        setMenuOpen(false);
+      }
+    };
+    if (menuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    } else {
+      document.removeEventListener("mousedown", handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [menuOpen]);
+    return (
+      <div className='flex justify-between items-center px-5 lg:px-10 py-5 bg-white'>
+          <Image src={logo} alt='logo' width={1280} height={256} className='w-40 md:w-64'/>
+          <div className='hidden md:flex space-x-1'>
+              <a className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white'>Home</a>
+              <a className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white'>Tours</a>
+              <a className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white'>Visa</a>
+              <a className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white'>Contact</a>
+          </div>
+          <div className='flex md:hidden' onClick={() => setMenuOpen(!menuOpen)}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" className=''><path fill="currentColor" d="M3 8h18a1 1 0 0 0 0-2H3a1 1 0 0 0 0 2m18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2m0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2"/></svg>
+          </div>
+          {/* Dropdown Menu Mobile */}
+      {menuOpen && (
+        <div ref={dropdownRef} className="absolute right-5 top-20 md:hidden bg-white shadow-lg rounded-lg flex flex-col w-40 p-2 z-50">
+          <a className="px-4 py-2 hover:bg-blue-300 rounded-lg hover:text-white cursor-pointer">
+            Home
+          </a>
+          <a className="px-4 py-2 hover:bg-blue-300 rounded-lg hover:text-white cursor-pointer">
+            Tours
+          </a>
+          <a className="px-4 py-2 hover:bg-blue-300 rounded-lg hover:text-white cursor-pointer">
+            Visa
+          </a>
+          <a className="px-4 py-2 hover:bg-blue-300 rounded-lg hover:text-white cursor-pointer">
+            Contact
+          </a>
+        </div>
+      )}
+      </div>
+    )
+  }
+
+  export default Navbar
