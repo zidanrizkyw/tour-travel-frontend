@@ -28,13 +28,13 @@
     };
   }, [menuOpen]);
     return (
-      <div className='flex justify-between items-center px-5 lg:px-10 py-5 bg-white'>
+      <div className='flex justify-between items-center px-5 lg:px-10 py-5 bg-white shadow-md'>
           <Image src={logo} alt='logo' width={1280} height={256} className='w-40 md:w-64'/>
           <div className='hidden md:flex space-x-1'>
-              <a className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white'>Home</a>
-              <a className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white'>Tours</a>
-              <a className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white'>Visa</a>
-              <a className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white'>Contact</a>
+              <a className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white cursor-pointer'>Home</a>
+              <a className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white cursor-pointer'>Tours</a>
+              <a className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white cursor-pointer'>Visa</a>
+              <a className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white cursor-pointer'>Contact</a>
           </div>
           <div className='flex md:hidden' onClick={() => setMenuOpen(!menuOpen)}>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" className=''><path fill="currentColor" d="M3 8h18a1 1 0 0 0 0-2H3a1 1 0 0 0 0 2m18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2m0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2"/></svg>
