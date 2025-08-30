@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React from 'react'
 
 const CardImage = ({image, fileName, createdAt}) => {
@@ -11,6 +12,7 @@ const CardImage = ({image, fileName, createdAt}) => {
         <p>Upload: </p>
         <p>{createdAt}</p>
       </div>
+      <Button className='w-full' variant={'destructive'}>Delete</Button>
     </div>
   )
 }
