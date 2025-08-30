@@ -1,0 +1,43 @@
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import React from 'react'
+
+const page = () => {
+  return (
+    <div className='flex justify-center items-center min-h-screen'>
+      <div className='rounded-lg border shadow-md w-1/3 px-5 py-10'>
+        <div className='flex flex-col justify-center items-center space-y-3'>
+          <div className='flex justify-center items-center bg-black p-3 rounded-lg w-16'>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" className='text-white'><path fill="currentColor" d="M6 22q-.825 0-1.412-.587T4 20V10q0-.825.588-1.412T6 8h1V6q0-2.075 1.463-3.537T12 1t3.538 1.463T17 6v2h1q.825 0 1.413.588T20 10v10q0 .825-.587 1.413T18 22zm6-5q.825 0 1.413-.587T14 15t-.587-1.412T12 13t-1.412.588T10 15t.588 1.413T12 17M9 8h6V6q0-1.25-.875-2.125T12 3t-2.125.875T9 6z" /></svg>
+          </div>
+          <h1 className='text-2xl'>Welcome back</h1>
+          <p className='text-sm'>Please sign in to your account</p>
+        </div>
+        <div className='mt-5 space-y-3'>
+          <div className='space-y-2'>
+            <Label htmlfor={'username'}>Username</Label>
+            <Input
+              id={'username'}
+              type={'text'}
+              placeholder={'Input Username'}
+
+            />
+          </div>
+          <div className='space-y-2'>
+            <Label htmlfor={'password'}>Password</Label>
+            <Input
+              id={'password'}
+              type={'password'}
+              placeholder={'Input Password'}
+            />
+          </div>
+
+          <Button className={'w-full'}>Sign in</Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default page
