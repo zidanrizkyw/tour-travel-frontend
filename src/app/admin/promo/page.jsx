@@ -5,14 +5,30 @@ import CardTotalImage from "../view/CardTotalImage";
 import CardImage from "../view/CardImage";
 import galeri1 from "../../../assets/galeri_1.jpeg"
 import ModalAddImage from "../view/ModalAddImage";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from 'next/navigation'
 
 const page = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [image, setImage] = useState(null);
+    const router = useRouter()
+    const [loading, setLoading] = useState(true)
+
     const handleSaveImage = (img) => {
-    setImage(img);
-  };
+        setImage(img);
+    };
+
+    useEffect(() => {
+        const token = localStorage.getItem("token")
+        if (!token) {
+            router.push("/login")
+        } else {
+            setLoading(false)
+        }
+    }, [router])
+
+    if (loading) return <p>Loading...</p>
+
     return (
         <div className="space-y-5">
             <div>

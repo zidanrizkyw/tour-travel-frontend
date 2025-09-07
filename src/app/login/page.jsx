@@ -1,9 +1,23 @@
+"use client"
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import React from 'react'
+import { useRouter } from 'next/navigation'
+import React, { useState } from 'react'
+import useLoginViewModel from './view-model/login-view-model'
 
 const page = () => {
+  const router = useRouter()
+  const { login, loading, error } = useLoginViewModel()
+  const [username, setUsername] = useState("")
+  const [password, setPassword] = useState("")
+
+  const handleSubmit = async () => {
+    const res = await login(username, password)
+    if (res) {
+      router.push("/admin/")
+    }
+  }
   return (
     <div className='flex justify-center items-center min-h-screen'>
       <div className='rounded-lg border shadow-md w-1/3 px-5 py-10'>
@@ -16,24 +30,31 @@ const page = () => {
         </div>
         <div className='mt-5 space-y-3'>
           <div className='space-y-2'>
-            <Label htmlfor={'username'}>Username</Label>
+            <Label htmlFor={'username'}>Username</Label>
             <Input
               id={'username'}
               type={'text'}
               placeholder={'Input Username'}
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
 
             />
           </div>
           <div className='space-y-2'>
-            <Label htmlfor={'password'}>Password</Label>
+            <Label htmlFor={'password'}>Password</Label>
             <Input
               id={'password'}
               type={'password'}
               placeholder={'Input Password'}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
+          {error && <p className="text-red-500 text-sm">{error}</p>}
 
-          <Button className={'w-full'}>Sign in</Button>
+          <Button className={'w-full'} onClick={handleSubmit} disabled={loading}>
+            {loading ? "Signing in..." : "Sign in"}
+          </Button>
         </div>
       </div>
     </div>
