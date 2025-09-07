@@ -1,27 +1,43 @@
 "use client"
 import React, { useState } from "react"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 
-const ModalAddImage = ({ isOpen, onClose, onSave }) => {
+const ModalAddImage = ({ isOpen, onClose, onSave, uploading }) => {
   const [selectedImage, setSelectedImage] = useState(null)
   const [fileData, setFileData] = useState(null)
+  const [error, setError] = useState(null)
 
   const handleImageChange = (e) => {
     const file = e.target.files[0]
     if (file) {
       setSelectedImage(URL.createObjectURL(file)) // preview
       setFileData(file) // simpan file asli
+      setError(null)
     }
   }
 
-  const handleSave = () => {
-    if (fileData) {
-      onSave(fileData) // kirim file ke parent
+  const handleSave = async () => {
+    if (!fileData) {
+      setError("Please select an image before saving.")
+      return
     }
-    onClose()
+    try {
+      await onSave(fileData) // panggil upload dari view-model
+      onClose()
+      setSelectedImage(null)
+      setFileData(null)
+    } catch (err) {
+      setError("Upload failed, please try again.")
+    }
   }
 
   return (
@@ -44,18 +60,22 @@ const ModalAddImage = ({ isOpen, onClose, onSave }) => {
               <Image
                 src={selectedImage}
                 alt="Preview"
+                width={400}
+                height={200}
                 className="w-full h-48 object-cover rounded-lg"
               />
             </div>
           )}
+
+          {error && <p className="text-red-500 text-sm">{error}</p>}
         </div>
 
         <DialogFooter>
-          <Button variant="outline" onClick={onClose}>
+          <Button variant="outline" onClick={onClose} disabled={uploading}>
             Cancel
           </Button>
-          <Button onClick={handleSave}>
-            Save
+          <Button onClick={handleSave} disabled={uploading}>
+            {uploading ? "Uploading..." : "Save"}
           </Button>
         </DialogFooter>
       </DialogContent>
