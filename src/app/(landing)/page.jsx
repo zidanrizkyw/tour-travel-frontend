@@ -50,11 +50,11 @@ export default function Home() {
                 {gallery.map((item) => (
                   <CarouselItem key={item.id} className="flex justify-center basis-1/2">
                     <Image
-                      src={`http://localhost:3001${item.image}`} // gabungkan base url + path
+                      src={`http://localhost:3001${item.image}`}
                       alt={`gallery ${item.id}`}
                       width={700}
-                      height={500}
-                      className="w-[700px] object-cover rounded-md"
+                      height={400}
+                      className="w-[700px] h-[400px] object-cover object-center rounded-md"
                       unoptimized
                     />
                   </CarouselItem>

@@ -12,7 +12,7 @@ export default function Admin() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const router = useRouter()
   const [authChecked, setAuthChecked] = useState(false);
-  const { galleries, loading, error, uploadGalleryImage, uploading } = useAdminGalleryViewModel();
+  const { galleries, loading, error, uploadGalleryImage, uploading, deleteGalleryImage } = useAdminGalleryViewModel();
 
 
   useEffect(() => {
@@ -50,10 +50,11 @@ export default function Admin() {
                     alt={`gallery-${item.id}`}
                     width={300}
                     height={200}
-                    className="w-full h-auto rounded-lg"
+                    className="w-full h-[200px] rounded-lg"
                     unoptimized
                   />
                 }
+                onDelete={() => deleteGalleryImage(item.id)}
                 fileName={item.image.split("/").pop()}
                 createdAt={new Date(item.created_at).toLocaleDateString("id-ID", {
                   day: "2-digit",

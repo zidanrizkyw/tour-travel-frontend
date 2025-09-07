@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import React from 'react'
 
-const CardImage = ({image, fileName, createdAt}) => {
+const CardImage = ({image, fileName, createdAt, onDelete}) => {
   return (
     <div className='space-y-3'>
       <div className='rounded-lg'>
@@ -12,7 +12,7 @@ const CardImage = ({image, fileName, createdAt}) => {
         <p>Upload: </p>
         <p>{createdAt}</p>
       </div>
-      <Button className='w-full' variant={'destructive'}>Delete</Button>
+      <Button className='w-full cursor-pointer hover:bg-red-300' variant={'destructive'} onClick={onDelete}>Delete</Button>
     </div>
   )
 }
