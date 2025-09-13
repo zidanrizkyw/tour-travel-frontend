@@ -17,10 +17,36 @@ import TourCard from "./view/TourCard";
 import VisaCard from "./view/VisaCard";
 import Footer from "@/components/Footer";
 import { useGalleryViewModel } from "./view-model/gallery-view-model";
+import { usePromoViewModel } from "./view-model/promo-view-model";
+import { useTourPackageViewModel } from "./view-model/tour-package-view-model";
+import { useEffect, useState } from "react";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
 
 export default function Home() {
   const autoplay = Autoplay({ delay: 2000 }); // inisialisasi di client
   const { gallery, loading, error } = useGalleryViewModel()
+  const { promo, loadingPromo, errorPromo } = usePromoViewModel()
+  const {
+    packages,
+    loadingTour,
+    errorTour,
+    metadata,          // ✅ pastikan ada dari view-model
+    getTourPackages,
+  } = useTourPackageViewModel();
+
+  const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    getTourPackages(page, 6); // ambil data sesuai halaman
+  }, [page, getTourPackages]);
 
   return (
     <div className="bg-blue-50">
@@ -71,50 +97,116 @@ export default function Home() {
         <div className="space-y-5">
           <div className="text-center space-y-2">
             <h1 className="text-2xl font-semibold">Tour Package</h1>
-            <p className="text-sm">Discover amazing with our carefully curated tour package. Choose from our Asia and Europe collection for unforgettable experiences</p>
+            <p className="text-sm">Discover amazing tours with our carefully curated packages</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-20">
-            <TourCard
-              image={<Image src={flayer} alt="flayer" width={1280} height={1280} className="w-full" />}
-              title={'Japan Adventure'}
-              description={'Explore the land of the rising sun with tradisional temple, modern cities, and beautiful cherry blossoms'}
-            />
-            <TourCard
-              image={<Image src={flayer} alt="flayer" width={1280} height={1280} className="w-full" />}
-              title={'Japan Adventure'}
-              description={'Explore the land of the rising sun with tradisional temple, modern cities, and beautiful cherry blossoms'}
-            />
-            <TourCard
-              image={<Image src={flayer} alt="flayer" width={1280} height={1280} className="w-full" />}
-              title={'Japan Adventure'}
-              description={'Explore the land of the rising sun with tradisional temple, modern cities, and beautiful cherry blossoms'}
-            />
-            <TourCard
-              image={<Image src={flayer} alt="flayer" width={1280} height={1280} className="w-full" />}
-              title={'Japan Adventure'}
-              description={'Explore the land of the rising sun with tradisional temple, modern cities, and beautiful cherry blossoms'}
-            />
+
+          {loadingTour && <p className="text-center">Loading Tour Packages...</p>}
+          {errorTour && <p className="text-center text-red-500">{errorTour}</p>}
+
+          {!loadingTour && !errorTour && packages.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+              {packages.map((pkg) => (
+                <TourCard
+                  key={pkg.id}
+                  image={
+                    <Image
+                      src={`http://localhost:3001${pkg.image}`}
+                      alt={pkg.package_name}
+                      width={400}
+                      height={250}
+                      className="w-full h-[250px] object-cover rounded-t-lg"
+                      unoptimized
+                    />
+                  }
+                  title={pkg.package_name}
+                  description={pkg.description} // ✅ samakan dengan props TourCard
+                  filePdf={`http://localhost:3001${pkg.filePackage}`} // ✅ kasih URL penuh
+                />
+
+              ))}
+            </div>
+          )}
+
+          {/* Pagination */}
+          <div className="flex justify-end mt-6">
+            <Pagination>
+              <PaginationContent className={'ml-auto'}>
+                <PaginationItem>
+                  <PaginationPrevious
+                    href="#"
+                    onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+                  />
+                </PaginationItem>
+
+                {Array.from({ length: metadata?.totalPages || 1 }, (_, i) => (
+                  <PaginationItem key={i + 1}>
+                    <PaginationLink
+                      href="#"
+                      isActive={page === i + 1}
+                      onClick={() => setPage(i + 1)}
+                    >
+                      {i + 1}
+                    </PaginationLink>
+                  </PaginationItem>
+                ))}
+
+                {metadata?.totalPages > 5 && <PaginationEllipsis />}
+
+                <PaginationItem>
+                  <PaginationNext
+                    href="#"
+                    onClick={() =>
+                      setPage((prev) =>
+                        metadata?.totalPages
+                          ? Math.min(metadata.totalPages, prev + 1)
+                          : prev + 1
+                      )
+                    }
+                  />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
           </div>
+
+          {!loadingTour && !errorTour && packages.length === 0 && (
+            <p className="text-center">Belum ada Tour Package tersedia.</p>
+          )}
         </div>
         {/* Section Tour Package */}
 
         {/* Section Promos */}
-        <div className="space-y-5">
-          <div className="text-center space-y-2">
-            <h1 className="text-2xl font-semibold">Special Promotions</h1>
-            <p className="text-sm ">Don't miss our limited-time offers and exclusive deals</p>
+        {!loadingPromo && !errorPromo && promo.length > 0 && (
+          <div className="space-y-5">
+            <div className="text-center space-y-2">
+              <h1 className="text-2xl font-semibold">Special Promotions</h1>
+              <p className="text-sm">Don't miss our limited-time offers and exclusive deals</p>
+            </div>
+
+            <Carousel plugins={[autoplay]}>
+              <CarouselContent>
+                {promo.map((item) => (
+                  <CarouselItem key={item.id} className="flex justify-center basis-1/2">
+                    <Image
+                      src={`http://localhost:3001${item.image}`}
+                      alt={`promo-${item.id}`}
+                      width={700}
+                      height={400}
+                      className="w-[700px] h-[400px] object-cover object-center rounded-md"
+                      unoptimized
+                    />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+            </Carousel>
           </div>
-          <Carousel plugins={[autoplay]}>
-            <CarouselContent>
-              <CarouselItem className='flex justify-center basis-1/2'><Image src={galeri1} alt="galeri 1" width={4160} height={3119} className="w-[700px] " /></CarouselItem>
-              <CarouselItem className='flex justify-center basis-1/2'><Image src={galeri2} alt="galeri 2" width={1440} height={1080} className="w-[700px]" /></CarouselItem>
-              <CarouselItem className='flex justify-center basis-1/2'><Image src={galeri3} alt="galeri 3" width={800} height={600} className="w-[700px]" /></CarouselItem>
-            </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
-          </Carousel>
-        </div>
-        {/* Section Promos */}
+        )}
+
+        {/* Loading & Error message */}
+        {loadingPromo && <p className="text-center">Loading Promo ..</p>}
+        {errorPromo && <p className="text-center text-red-500">{errorPromo}</p>}
+
 
         {/* Section Visa */}
         <div className="space-y-5">

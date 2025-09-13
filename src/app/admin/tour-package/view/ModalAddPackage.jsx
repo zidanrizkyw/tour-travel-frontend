@@ -15,12 +15,12 @@ import {
 import Image from "next/image"
 
 export function ModalAddPackage({ isOpen, onClose, onSave }) {
-  const [title, setTitle] = useState("")
+  const [packageName, setPackageName] = useState("")
   const [desc, setDesc] = useState("")
   const [price, setPrice] = useState("")
   const [image, setImage] = useState(null)
   const [imagePreview, setImagePreview] = useState(null)
-  const [detailFile, setDetailFile] = useState(null)
+  const [filePackage, setFilePackage] = useState(null)
 
   const handleImageChange = (e) => {
     const file = e.target.files?.[0]
@@ -32,16 +32,16 @@ export function ModalAddPackage({ isOpen, onClose, onSave }) {
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0]
-    if (file) setDetailFile(file)
+    if (file) setFilePackage(file)
   }
 
   const handleSave = () => {
     onSave({
-      title,
-      desc,
+      package_name: packageName,
+      description: desc,
       price,
       image,
-      detailFile,
+      filePackage,
     })
     onClose()
   }
@@ -56,13 +56,13 @@ export function ModalAddPackage({ isOpen, onClose, onSave }) {
           </DialogDescription>
         </DialogHeader>
 
-        {/* Title */}
+        {/* Package Name */}
         <div className="space-y-2">
-          <Label htmlFor="title">Title Tour</Label>
+          <Label htmlFor="package_name">Title Tour</Label>
           <Input
-            id="title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            id="package_name"
+            value={packageName}
+            onChange={(e) => setPackageName(e.target.value)}
             placeholder="Enter tour title"
           />
         </div>
@@ -105,22 +105,25 @@ export function ModalAddPackage({ isOpen, onClose, onSave }) {
               src={imagePreview}
               alt="Preview"
               className="w-full h-40 object-cover rounded-md border mt-2"
+              width={300}
+              height={160}
             />
           )}
         </div>
 
         {/* Detail File */}
         <div className="space-y-2">
-          <Label htmlFor="detail">Detail Tour File</Label>
+          <Label htmlFor="filePackage">Detail Tour File</Label>
           <Input
-            id="detail"
+            id="filePackage"
             type="file"
+            accept=".pdf"
             onChange={handleFileChange}
             className={'cursor-pointer'}
           />
-          {detailFile && (
+          {filePackage && (
             <p className="text-sm text-gray-600 mt-1">
-              Selected: {detailFile.name}
+              Selected: {filePackage.name}
             </p>
           )}
         </div>
