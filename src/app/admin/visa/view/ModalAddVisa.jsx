@@ -14,12 +14,12 @@ import {
 import Image from "next/image"
 
 export default function ModalAddVisa({ isOpen, onClose, onSave }) {
-  const [title, setTitle] = useState("")
+  const [visaName, setVisaName] = useState("")
   const [price, setPrice] = useState("")
-  const [processTime, setProcessTime] = useState("")
+  const [processingTime, setProcessingTime] = useState("")
   const [image, setImage] = useState(null)
   const [imagePreview, setImagePreview] = useState(null)
-  const [detailFile, setDetailFile] = useState(null)
+  const [filePdf, setFilePdf] = useState(null)
 
   const handleImageChange = (e) => {
     const file = e.target.files?.[0]
@@ -31,16 +31,16 @@ export default function ModalAddVisa({ isOpen, onClose, onSave }) {
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0]
-    if (file) setDetailFile(file)
+    if (file) setFilePdf(file)
   }
 
   const handleSave = () => {
     onSave({
-      title,
+      visaName,
       price,
-      processTime,
+      processingTime,
       image,
-      detailFile,
+      filePdf,
     })
     onClose()
   }
@@ -55,14 +55,14 @@ export default function ModalAddVisa({ isOpen, onClose, onSave }) {
           </DialogDescription>
         </DialogHeader>
 
-        {/* Title */}
+        {/* Visa Name */}
         <div className="space-y-2">
-          <Label htmlFor="title">Title Visa</Label>
+          <Label htmlFor="visaName">Visa Name</Label>
           <Input
-            id="title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Enter visa title"
+            id="visaName"
+            value={visaName}
+            onChange={(e) => setVisaName(e.target.value)}
+            placeholder="Enter visa name"
           />
         </div>
 
@@ -78,43 +78,51 @@ export default function ModalAddVisa({ isOpen, onClose, onSave }) {
           />
         </div>
 
-        {/* Process Time */}
+        {/* Processing Time */}
         <div className="space-y-2">
-          <Label htmlFor="processTime">Process Time</Label>
+          <Label htmlFor="processingTime">Processing Time</Label>
           <Input
-            id="processTime"
-            value={processTime}
-            onChange={(e) => setProcessTime(e.target.value)}
-            placeholder="Enter process time"
+            id="processingTime"
+            value={processingTime}
+            onChange={(e) => setProcessingTime(e.target.value)}
+            placeholder="Enter processing time (ex: 5-7 days)"
           />
         </div>
 
         {/* Image Upload */}
         <div className="space-y-2">
-          <Label htmlFor="image">Image Visa</Label>
+          <Label htmlFor="image">Visa Image</Label>
           <Input
             id="image"
             type="file"
             accept="image/*"
             onChange={handleImageChange}
-            className={'cursor-pointer'}
+            className="cursor-pointer"
           />
           {imagePreview && (
             <Image
               src={imagePreview}
               alt="Preview"
+              width={400}
+              height={200}
               className="w-full h-40 object-cover rounded-md border mt-2"
             />
           )}
         </div>
 
-        {/* Detail File */}
+        {/* Detail File (PDF) */}
         <div className="space-y-2">
-          <Label htmlFor="detail">Detail File</Label>
-          <Input id="detail" type="file" onChange={handleFileChange} className={'cursor-pointer'}/>
-          {detailFile && (
+          <Label htmlFor="filePdf">Visa Detail File (PDF)</Label>
+          <Input
+            id="filePdf"
+            type="file"
+            accept="application/pdf"
+            onChange={handleFileChange}
+            className="cursor-pointer"
+          />
+          {filePdf && (
             <p className="text-sm text-gray-600 mt-1">
-              Selected: {detailFile.name}
+              Selected: {filePdf.name}
             </p>
           )}
         </div>

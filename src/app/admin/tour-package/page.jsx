@@ -148,7 +148,6 @@ const Page = () => {
                         </PaginationContent>
                     </Pagination>
                 </div>
-
             </div>
 
             <ModalAddPackage
