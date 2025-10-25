@@ -1,69 +1,79 @@
-"use client"
-import Appbar from '@/components/layout/Appbar'
-import React, { useEffect, useState } from 'react'
-import TotalTour from './view/TotalTour'
-import TourCard from './view/TourCard'
-import Image from 'next/image'
-import { ModalAddPackage } from './view/ModalAddPackage'
-import { useRouter } from 'next/navigation'
-import { useAdminTourPackageViewModel } from './view-model/admin-tour-package-view-model'
-import {
-    Pagination,
-    PaginationContent,
-    PaginationEllipsis,
-    PaginationItem,
-    PaginationLink,
-    PaginationNext,
-    PaginationPrevious,
-} from "@/components/ui/pagination"
+"use client";
+
+import Appbar from '@/components/layout/Appbar';
+import React, { useEffect, useState } from 'react';
+import TotalTour from './view/TotalTour';
+import TourCard from './view/TourCard';
+import Image from 'next/image';
+import { ModalAddPackage } from './view/ModalAddPackage';
+import { useRouter } from 'next/navigation';
+import { useAdminTourPackageViewModel } from './view-model/admin-tour-package-view-model';
+import { Button } from '@/components/ui/button';
+import { Label } from '@radix-ui/react-label';
+import { Input } from '@/components/ui/input';
 
 const Page = () => {
-    const [open, setOpen] = useState(false)
+    const [open, setOpen] = useState(false);
     const [authChecked, setAuthChecked] = useState(false);
-    const [page, setPage] = useState(1)
-    const limit = 5
+    const [continent, setContinent] = useState('');
+    const [country, setCountry] = useState('');
 
-    const router = useRouter()
+    const router = useRouter();
+
     const {
         createTourPackage,
         getTourPackages,
-        deleteTourPackage,   // ✅ ambil function delete
+        deleteTourPackage,
+        filterTourPackages,
         loading,
         error,
-        success,
         tourPackages,
-        metadata
-    } = useAdminTourPackageViewModel()
+    } = useAdminTourPackageViewModel();
 
     const handleSave = async (pkg) => {
         try {
-            await createTourPackage(pkg)
-            await getTourPackages(page, limit) // refetch
+            await createTourPackage(pkg);
+            await getTourPackages();
         } catch (err) {
-            alert("Gagal membuat tour package: " + err.message)
+            alert('Gagal membuat tour package: ' + err.message);
         }
-    }
+    };
 
     const handleDelete = async (id) => {
         try {
-            await deleteTourPackage(id)
-            await getTourPackages(page, limit) // refetch setelah delete
+            await deleteTourPackage(id);
+            await getTourPackages();
         } catch (err) {
-            alert("Gagal menghapus tour package: " + err.message)
+            alert('Gagal menghapus tour package: ' + err.message);
         }
-    }
+    };
+
+    const handleSearch = async () => {
+        try {
+            await filterTourPackages(continent, country);
+        } catch (err) {
+            alert('Gagal memfilter tour package: ' + err.message);
+        }
+    };
+
+    const handleReset = async () => {
+        setContinent('');
+        setCountry('');
+        await getTourPackages();
+    };
 
     useEffect(() => {
-        const token = localStorage.getItem("token")
+        const token = localStorage.getItem('token');
         if (!token) {
-            router.push("/login")
+            router.push('/login');
         } else {
             setAuthChecked(true);
-            getTourPackages(page, limit)
+            getTourPackages();
         }
-    }, [router, page])
+    }, [router]);
 
     if (!authChecked) return <p>Checking authentication...</p>;
+
     return (
         <div className="space-y-5">
             <div>
@@ -76,78 +86,80 @@ const Page = () => {
                 <hr className="mt-3" />
             </div>
 
-            <TotalTour totalTour={metadata?.total || tourPackages.length} />
+            <TotalTour totalTour={tourPackages.length} />
 
-            <div className="border rounded-lg py-2 px-3 space-y-3">
+            <div className="border rounded-lg py-5 px-5 space-y-5">
                 <h1 className="font-semibold text-lg">Tour Package</h1>
+
+                {/* ✅ Filter Section */}
+                <div className="flex justify-between items-end px-5">
+                    <div className="flex space-x-5">
+                        <div className="flex flex-col w-72 space-y-2">
+                            <Label htmlFor="continent">Continent Tour</Label>
+                            <Input
+                                id="continent"
+                                value={continent}
+                                onChange={(e) => setContinent(e.target.value)}
+                                placeholder="Enter continent"
+                            />
+                        </div>
+
+                        <div className="flex flex-col w-72 space-y-2">
+                            <Label htmlFor="country">Country Tour</Label>
+                            <Input
+                                id="country"
+                                value={country}
+                                onChange={(e) => setCountry(e.target.value)}
+                                placeholder="Enter country"
+                            />
+                        </div>
+                    </div>
+                    <div className='flex space-x-3'>
+                        <Button onClick={handleSearch}>Search</Button>
+                        <Button
+                            variant="outline"
+                            onClick={handleReset}
+                            className="text-gray-700 border-gray-300 hover:bg-gray-100"
+                        >
+                            Reset
+                        </Button>
+                    </div>
+
+                </div>
 
                 {loading && <p>Loading...</p>}
                 {error && <p className="text-red-500">{error}</p>}
 
-                <div className="grid grid-cols-3 gap-10">
-                    {tourPackages.map((pkg) => (
-                        <TourCard
-                            key={pkg.id}
-                            id={pkg.id}                        // ✅ kirim id
-                            image={
-                                <Image
-                                    src={`http://localhost:3001${pkg.image}`}
-                                    alt={pkg.package_name}
-                                    width={400}
-                                    height={250}
-                                    className="rounded-lg object-cover"
-                                    unoptimized
-                                />
-                            }
-                            title={pkg.package_name}
-                            desc={pkg.description}
-                            price={pkg.price}
-                            filePackage={`http://localhost:3001${pkg.filePackage}`}
-                            onDelete={handleDelete}          // ✅ pasang handler
-                        />
-                    ))}
-                </div>
-
-                {/* Pagination */}
-                <div className="flex justify-end mt-6">
-                    <Pagination>
-                        <PaginationContent className={'ml-auto'}>
-                            <PaginationItem>
-                                <PaginationPrevious
-                                    href="#"
-                                    onClick={() => setPage((prev) => Math.max(1, prev - 1))}
-                                />
-                            </PaginationItem>
-
-                            {Array.from({ length: metadata?.totalPages || 1 }, (_, i) => (
-                                <PaginationItem key={i + 1}>
-                                    <PaginationLink
-                                        href="#"
-                                        isActive={page === i + 1}
-                                        onClick={() => setPage(i + 1)}
-                                    >
-                                        {i + 1}
-                                    </PaginationLink>
-                                </PaginationItem>
-                            ))}
-
-                            {metadata?.totalPages > 5 && <PaginationEllipsis />}
-
-                            <PaginationItem>
-                                <PaginationNext
-                                    href="#"
-                                    onClick={() =>
-                                        setPage((prev) =>
-                                            metadata?.totalPages
-                                                ? Math.min(metadata.totalPages, prev + 1)
-                                                : prev + 1
-                                        )
-                                    }
-                                />
-                            </PaginationItem>
-                        </PaginationContent>
-                    </Pagination>
-                </div>
+                {/* ✅ Show message if no packages found */}
+                {!loading && tourPackages.length === 0 ? (
+                    <p className="text-center text-gray-500 py-10">
+                        No tour packages found.
+                    </p>
+                ) : (
+                    <div className="grid grid-cols-3 gap-10">
+                        {tourPackages.map((pkg) => (
+                            <TourCard
+                                key={pkg.id}
+                                id={pkg.id}
+                                image={
+                                    <Image
+                                        src={`http://localhost:3001${pkg.image}`}
+                                        alt={pkg.package_name}
+                                        width={400}
+                                        height={250}
+                                        className="rounded-lg object-cover"
+                                        unoptimized
+                                    />
+                                }
+                                title={pkg.package_name}
+                                desc={pkg.description}
+                                price={pkg.price}
+                                filePackage={`http://localhost:3001${pkg.filePackage}`}
+                                onDelete={handleDelete}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
 
             <ModalAddPackage
@@ -156,7 +168,7 @@ const Page = () => {
                 onSave={handleSave}
             />
         </div>
-    )
-}
+    );
+};
 
-export default Page
+export default Page;

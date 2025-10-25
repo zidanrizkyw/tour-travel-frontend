@@ -2,10 +2,6 @@
 import Navbar from "@/components/Navbar";
 import Image from "next/image";
 import Autoplay from "embla-carousel-autoplay"
-import galeri1 from '../../assets/galeri_1.jpeg'
-import galeri2 from '../../assets/galeri_2.jpeg'
-import galeri3 from '../../assets/galeri_3.jpeg'
-import flayer from '../../assets/FLYER.jpeg'
 import {
   Carousel,
   CarouselContent,
@@ -13,33 +9,24 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel"
-import TourCard from "./view/TourCard";
 import VisaCard from "./view/VisaCard";
 import Footer from "@/components/Footer";
 import { useGalleryViewModel } from "./view-model/gallery-view-model";
 import { usePromoViewModel } from "./view-model/promo-view-model";
 import { useTourPackageViewModel } from "./view-model/tour-package-view-model";
 import { useEffect, useState } from "react";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination"
 import { useVisaViewModel } from "./view-model/visa-view-model";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
 import "aos/dist/aos.css";
 import AOS from "aos";
-import { Button } from "@/components/ui/button";
+import { useRouter } from 'next/navigation'
 
 export default function Home() {
   const autoplay = Autoplay({ delay: 2000 }); // inisialisasi di client
   const { gallery, loading, error } = useGalleryViewModel()
   const { promo, loadingPromo, errorPromo } = usePromoViewModel()
   const [isLoading, setIsLoading] = useState(true)
+  const router = useRouter()
   const {
     packages,
     loadingTour,
@@ -98,7 +85,6 @@ export default function Home() {
                       <a href="#tour" className={'bg-blue-800 cursor-pointer hover:bg-blue-950 px-4 py-2 rounded-lg'}>Discover Package</a>
                   </div>
                 </div>
-                
               </div>
               <div className="px-14 md:px-20 py-10 space-y-20">
                 {/* Section Galeri */}
@@ -142,8 +128,25 @@ export default function Home() {
                     <h1 className="text-2xl font-semibold">Tour Package</h1>
                     <p className="text-sm">Discover amazing tours with our carefully curated packages</p>
                   </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 text-white font-semibold">
+                      <div className="asia-bg h-72 rounded-lg hover:cursor-pointer" onClick={() => router.push('/asia')}>
+                          <div className="h-full flex items-center justify-center">
+                            <p className="text-3xl">Discover Asia</p>
+                          </div>
+                      </div>
+                      <div className="europe-bg rounded-lg hover:cursor-pointer" onClick={() => router.push('/europe')}>
+                          <div className="h-full flex items-center justify-center">
+                            <p className="text-3xl">Discover Europe</p>
+                          </div>
+                      </div>
+                      <div className="america-bg rounded-lg hover:cursor-pointer" onClick={() => router.push('/america')}>
+                          <div className="h-full flex items-center justify-center">
+                            <p className="text-3xl">Discover America</p>
+                          </div>
+                      </div>
+                  </div>
 
-                  {loadingTour && <p className="text-center">Loading Tour Packages...</p>}
+                  {/* {loadingTour && <p className="text-center">Loading Tour Packages...</p>}
                   {errorTour && <p className="text-center text-red-500">{errorTour}</p>}
 
                   {!loadingTour && !errorTour && packages.length > 0 && (
@@ -172,7 +175,7 @@ export default function Home() {
 
                   {!loadingTour && !errorTour && packages.length === 0 && (
                     <p className="text-center">Belum ada Tour Package tersedia.</p>
-                  )}
+                  )} */}
                 </div>
                 {/* Section Tour Package */}
 

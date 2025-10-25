@@ -18,6 +18,8 @@ export function ModalAddPackage({ isOpen, onClose, onSave }) {
   const [packageName, setPackageName] = useState("")
   const [desc, setDesc] = useState("")
   const [price, setPrice] = useState("")
+  const [continent, setContinent] = useState("")
+  const [country, setCountry] = useState("")
   const [image, setImage] = useState(null)
   const [imagePreview, setImagePreview] = useState(null)
   const [filePackage, setFilePackage] = useState(null)
@@ -40,6 +42,8 @@ export function ModalAddPackage({ isOpen, onClose, onSave }) {
       package_name: packageName,
       description: desc,
       price,
+      continent,
+      country,
       image,
       filePackage,
     })
@@ -87,6 +91,28 @@ export function ModalAddPackage({ isOpen, onClose, onSave }) {
             value={price}
             onChange={(e) => setPrice(e.target.value)}
             placeholder="Enter price"
+          />
+        </div>
+
+        {/* Continent */}
+        <div className="space-y-2">
+          <Label htmlFor="continent">Continent Tour</Label>
+          <Textarea
+            id="continent"
+            value={continent}
+            onChange={(e) => setContinent(e.target.value)}
+            placeholder="Enter continent"
+          />
+        </div>
+
+        {/* Country */}
+        <div className="space-y-2">
+          <Label htmlFor="country">Country Tour</Label>
+          <Textarea
+            id="country"
+            value={country}
+            onChange={(e) => setCountry(e.target.value)}
+            placeholder="Enter Country"
           />
         </div>
 

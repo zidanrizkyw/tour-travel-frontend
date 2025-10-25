@@ -2,10 +2,12 @@
   import Image from 'next/image'
   import React, { useEffect, useRef, useState } from 'react'
   import logo from '../assets/logo_tour.jpg'
+  import { useRouter } from 'next/navigation'
 
   const Navbar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
     const dropdownRef = useRef(null);
+    const router = useRouter()
 
   // Handle klik luar dropdown
   useEffect(() => {
@@ -29,7 +31,7 @@
   }, [menuOpen]);
     return (
       <div className='flex justify-between items-center px-5 lg:px-10 py-5 bg-white shadow-md'>
-          <Image src={logo} alt='logo' width={1280} height={256} className='w-40 md:w-64'/>
+          <Image src={logo} alt='logo' width={1280} height={256} className='w-40 md:w-64 hover:cursor-pointer' onClick={() => router.push('/')}/>
           <div className='hidden md:flex space-x-1'>
               <a href='#gallery' className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white cursor-pointer'>Gallery</a>
               <a href='#tour' className='font-semibold px-5 py-1 rounded-lg hover:bg-blue-300 hover:text-white cursor-pointer'>Package</a>
