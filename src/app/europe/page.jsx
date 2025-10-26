@@ -3,9 +3,36 @@ import Footer from '@/components/Footer'
 import { LoadingSpinner } from '@/components/LoadingSpinner'
 import Navbar from '@/components/Navbar'
 import React, { useEffect, useState } from 'react'
+import { useTourPackageViewModel } from './view-model/tour-package-view-model';
+import { Label } from '@radix-ui/react-label';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import TourCard from '../admin/tour-package/view/TourCard';
+import Image from 'next/image';
 
 const page = () => {
   const [isLoading, setIsLoading] = useState(true)
+  const [country, setCountry] = useState('');
+
+  const {
+      filterTourPackages,
+      loading,
+      error,
+      packages,
+    } = useTourPackageViewModel();
+  
+    const handleSearch = async () => {
+      try {
+        await filterTourPackages("Europe", country);
+      } catch (err) {
+        alert('Gagal memfilter tour package: ' + err.message);
+      }
+    };
+  
+    const handleReset = async () => {
+          setCountry('');
+          await filterTourPackages("Europe", "");
+      };
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -13,6 +40,11 @@ const page = () => {
     }, 1000);
     return () => clearTimeout(timeout);
   }, []);
+
+  useEffect(() => {
+      filterTourPackages("Europe", "");
+    }, []);
+
   return (
     <div className="landing-bg space-y-5">
       {
@@ -36,7 +68,64 @@ const page = () => {
               </div>
             </div>
 
-            <p>testtt</p>
+            <div className='px-14 md:px-20 py-10 space-y-10'>
+              <div className="flex justify-between items-center px-10 bg-white rounded-lg shadow-lg py-5">
+                <div className="flex flex-col w-72 space-y-2">
+                  <Label htmlFor="country">Country Tour</Label>
+                  <Input
+                    id="country"
+                    value={country}
+                    onChange={(e) => setCountry(e.target.value)}
+                    placeholder="Enter country"
+                  />
+                </div>
+                <div className='flex space-x-3'>
+                  <Button className={'bg-blue-700'} onClick={handleSearch}>Search</Button>
+                  <Button
+                    variant="outline"
+                    onClick={handleReset}
+                    className="text-gray-700 border-gray-300 hover:bg-gray-100"
+                  >
+                    Reset
+                  </Button>
+                </div>
+              </div>
+
+              {loading && <p>Loading...</p>}
+              {error && <p className="text-red-500">{error}</p>}
+
+              {/* ✅ Show message if no packages found */}
+              {!loading && packages.length === 0 ? (
+                <p className="text-center text-gray-500 py-10">
+                  No tour packages found.
+                </p>
+              ) : (
+                <div className="grid grid-cols-3 gap-10">
+                  {packages.map((pkg) => (
+                    <TourCard
+                      key={pkg.id}
+                      id={pkg.id}
+                      image={
+                        <Image
+                          src={`http://localhost:3001${pkg.image}`}
+                          alt={pkg.package_name}
+                          width={400}
+                          height={250}
+                          className="rounded-lg object-cover"
+                          unoptimized
+                        />
+                      }
+                      title={pkg.package_name}
+                      desc={pkg.description}
+                      price={pkg.price}
+                      filePackage={`http://localhost:3001${pkg.filePackage}`}
+                      
+                    />
+                  ))}
+                </div>
+              )}
+
+            </div>
             <Footer />
           </div>
         )

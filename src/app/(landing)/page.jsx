@@ -13,7 +13,7 @@ import VisaCard from "./view/VisaCard";
 import Footer from "@/components/Footer";
 import { useGalleryViewModel } from "./view-model/gallery-view-model";
 import { usePromoViewModel } from "./view-model/promo-view-model";
-import { useTourPackageViewModel } from "./view-model/tour-package-view-model";
+import { useTourPackageViewModel } from "../asia/view-model/tour-package-view-model";
 import { useEffect, useState } from "react";
 import { useVisaViewModel } from "./view-model/visa-view-model";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
@@ -27,31 +27,17 @@ export default function Home() {
   const { promo, loadingPromo, errorPromo } = usePromoViewModel()
   const [isLoading, setIsLoading] = useState(true)
   const router = useRouter()
-  const {
-    packages,
-    loadingTour,
-    errorTour,
-    metadata,          // ✅ pastikan ada dari view-model
-    getTourPackages,
-  } = useTourPackageViewModel();
+  
   const {
     visas,
     loadingVisa,
     errorVisa,
-    metadataVisa,
     getVisas,
   } = useVisaViewModel();
 
-  const [page, setPage] = useState(1);
-  const [pageVisa, setPageVisa] = useState(1)
-
   useEffect(() => {
-    getTourPackages(page, 6); // ambil data sesuai halaman
-  }, [page, getTourPackages]);
-
-  useEffect(() => {
-    getVisas(pageVisa, 6)
-  }, [pageVisa, getVisas]);
+    getVisas()
+  }, []);
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -145,37 +131,6 @@ export default function Home() {
                           </div>
                       </div>
                   </div>
-
-                  {/* {loadingTour && <p className="text-center">Loading Tour Packages...</p>}
-                  {errorTour && <p className="text-center text-red-500">{errorTour}</p>}
-
-                  {!loadingTour && !errorTour && packages.length > 0 && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                      {packages.map((pkg) => (
-                        <TourCard
-                          key={pkg.id}
-                          image={
-                            <Image
-                              src={`http://localhost:3001${pkg.image}`}
-                              alt={pkg.package_name}
-                              width={400}
-                              height={250}
-                              className="w-full h-[250px] object-cover rounded-t-lg"
-                              unoptimized
-                            />
-                          }
-                          title={pkg.package_name}
-                          description={pkg.description} // ✅ samakan dengan props TourCard
-                          filePdf={`http://localhost:3001${pkg.filePackage}`} // ✅ kasih URL penuh
-                        />
-
-                      ))}
-                    </div>
-                  )}
-
-                  {!loadingTour && !errorTour && packages.length === 0 && (
-                    <p className="text-center">Belum ada Tour Package tersedia.</p>
-                  )} */}
                 </div>
                 {/* Section Tour Package */}
 

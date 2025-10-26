@@ -8,10 +8,6 @@ export function useAdminTourPackageViewModel(refreshKey = 0) {
   const [tourPackages, setTourPackages] = useState([]);
 
   const normalizePayloadToArray = (result) => {
-    // result.payload bisa:
-    // - { data: [...] }  (kita pakai .data)
-    // - [...]            (payload langsung array)
-    // - {} / null / undefined
     const raw = result?.payload?.data ?? result?.payload ?? [];
     if (Array.isArray(raw)) return raw;
     if (raw == null) return [];

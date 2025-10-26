@@ -5,25 +5,21 @@ export function useVisaViewModel() {
   const [visas, setVisas] = useState([])
   const [loadingVisa, setLoadingVisa] = useState(false)
   const [errorVisa, setErrorVisa] = useState(null)
-  const [metadataVisa, setMetadataVisa] = useState(null)
 
-  // Fetch Tour Packages
-  const getVisas = useCallback(async (page = 1, limit = 5) => {
+  // ✅ Fetch all Visa (tanpa pagination)
+  const getVisas = useCallback(async () => {
     setLoadingVisa(true)
     setErrorVisa(null)
 
     try {
-      const res = await fetch(
-        `http://localhost:3001/visa?page=${page}&limit=${limit}`
-      )
+      const res = await fetch("http://localhost:3001/visa")
 
       if (!res.ok) {
         throw new Error("Failed to fetch Visa")
       }
 
       const result = await res.json()
-      setVisas(result.payload.data || [])
-      setMetadataVisa(result.metadata || null)
+      setVisas(result.payload?.data || result.payload || [])
 
       return result
     } catch (err) {
@@ -37,7 +33,6 @@ export function useVisaViewModel() {
     visas,
     loadingVisa,
     errorVisa,
-    metadataVisa,
     getVisas,
   }
 }
