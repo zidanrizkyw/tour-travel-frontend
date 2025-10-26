@@ -2,10 +2,19 @@ import { Button } from '@/components/ui/button'
 import React from 'react'
 
 const VisaCard = ({ image, visaName, processTime, price, filePdf }) => {
+  // ✅ Format harga ke bentuk currency
+    const formattedPrice = new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+    }).format(price);
   return (
-    <div className='rounded-lg border shadow-xl bg-white p-3'>
-      <div className='rounded-lg overflow-hidden'>
-        {image}
+    <div className='rounded-lg border shadow-xl bg-white p-3 space-y-3'>
+      <div className='w-full h-56 overflow-hidden rounded-lg bg-gray-100 flex items-center justify-center'>
+        {/* Jika image dari prop sudah berupa <Image /> (Next.js), tambahkan className di sana */}
+        {React.cloneElement(image, {
+          className: 'w-full h-full object-cover rounded-lg',
+        })}
       </div>
       <div className='space-y-2'>
         <p className='font-bold text-lg'>{visaName}</p>
@@ -17,13 +26,13 @@ const VisaCard = ({ image, visaName, processTime, price, filePdf }) => {
 
         <div className='flex justify-between'>
           <p className='text-sm text-gray-600'>Price:</p>
-          <p className='text-sm font-medium'>IDR {price}</p>
+          <p className='text-sm font-medium'>{formattedPrice}</p>
         </div>
 
         {/* Link PDF */}
         {filePdf && (
           <a href={filePdf} target="_blank" rel="noopener noreferrer" >
-            <Button className="flex space-x-2 items-center w-full cursor-pointer hover:bg-black/65">
+            <Button className="flex space-x-2 items-center w-full cursor-pointer bg-blue-800 hover:bg-blue-700/50">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="15"

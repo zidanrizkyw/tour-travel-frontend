@@ -52,7 +52,7 @@ const Page = () => {
         try {
             await filterTourPackages(continent, country);
         } catch (err) {
-            alert('Gagal memfilter tour package: ' + err.message);
+            console.log(err.message)
         }
     };
 
@@ -132,9 +132,10 @@ const Page = () => {
 
                 {/* ✅ Show message if no packages found */}
                 {!loading && tourPackages.length === 0 ? (
-                    <p className="text-center text-gray-500 py-10">
-                        No tour packages found.
-                    </p>
+                    <div className="text-center py-10">
+                        <p className="text-gray-500 text-lg">No Tour Package Found</p>
+                        <p className="text-gray-400 text-sm mt-2">Try adjusting your search criteria</p>
+                    </div>
                 ) : (
                     <div className="grid grid-cols-3 gap-10">
                         {tourPackages.map((pkg) => (

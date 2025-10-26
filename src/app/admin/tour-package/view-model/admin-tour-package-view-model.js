@@ -89,7 +89,6 @@ export function useAdminTourPackageViewModel(refreshKey = 0) {
       });
 
       if (!res.ok) {
-        // masih baca body untuk dapat pesan error server jika ada
         const errBody = await res.json().catch(() => null);
         const msg = errBody?.message ?? "Failed to filter tour packages";
         throw new Error(msg);
@@ -97,10 +96,15 @@ export function useAdminTourPackageViewModel(refreshKey = 0) {
 
       const result = await res.json();
       const arr = normalizePayloadToArray(result);
-      setTourPackages(arr);
+      
+      // ✅ Set packages menjadi array kosong jika tidak ada data
+      setTourPackages(arr.length > 0 ? arr : []);
+      
       return result;
     } catch (err) {
       setError(err.message || "Unknown error");
+      // ✅ Set packages ke array kosong saat error
+      setTourPackages([]);
       throw err;
     } finally {
       setLoading(false);

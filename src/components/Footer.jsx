@@ -1,10 +1,31 @@
+"use client";
 import React from 'react'
 import logo from '../assets/logo_tour.jpg'
 import Image from 'next/image'
+import { useRouter, usePathname } from 'next/navigation'
 
 const Footer = () => {
+    const router = useRouter();
+    const pathname = usePathname();
+
+    // Fungsi untuk handle navigasi dengan scroll
+    const handleNavClick = (e, sectionId) => {
+        e.preventDefault();
+
+        if (pathname !== '/') {
+            // Jika bukan di halaman home, redirect dulu dengan hash
+            router.push(`/#${sectionId}`);
+        } else {
+            // Jika sudah di halaman home, langsung scroll
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    };
+
     return (
-        <div>
+        <div id='contact'>
             <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 py-10 px-20 bg-blue-900 text-white'>
                 <div className='space-y-5'>
                     <Image src={logo} alt='logo' width={1280} height={256} className='w-40 md:w-64'/>
@@ -13,10 +34,34 @@ const Footer = () => {
                 <div className='space-y-5 pl-0 lg:pl-10'>
                     <h1 className='text-xl font-semibold'>Quick Links</h1>
                     <div className='flex flex-col space-y-2'>
-                        <a href="#gallery">Gallery</a>
-                        <a href="tour">Package</a>
-                        <a href="visa">Visa</a>
-                        <a href="">Contact</a>
+                        <a 
+                            href="#gallery" 
+                            onClick={(e) => handleNavClick(e, 'gallery')}
+                            className='hover:underline cursor-pointer'
+                        >
+                            Gallery
+                        </a>
+                        <a 
+                            href="#tour" 
+                            onClick={(e) => handleNavClick(e, 'tour')}
+                            className='hover:underline cursor-pointer'
+                        >
+                            Package
+                        </a>
+                        <a 
+                            href="#visa" 
+                            onClick={(e) => handleNavClick(e, 'visa')}
+                            className='hover:underline cursor-pointer'
+                        >
+                            Visa
+                        </a>
+                        <a 
+                            href="#contact" 
+                            onClick={(e) => handleNavClick(e, 'contact')}
+                            className='hover:underline cursor-pointer'
+                        >
+                            Contact
+                        </a>
                     </div>
                 </div>
                 <div className='space-y-5 pl-0 lg:pl-10'>
@@ -45,7 +90,6 @@ const Footer = () => {
                     </div>
                 </div>
             </div>
-
         </div>
     )
 }
